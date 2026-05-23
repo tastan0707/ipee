@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senin İçin 🌹</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:radial-gradient(circle at top,#240012,#050505 70%);
+    font-family:Arial;
+}
+
+/* START SCREEN */
+#startScreen{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:26px;
+    z-index:9999;
+}
+
+/* SAHNE */
+.scene{
+    position:relative;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:100px;
+}
+
+/* BUKET */
+.bouquet{
+    position:relative;
+    width:420px;
+    height:520px;
+    transform:scale(.4);
+    opacity:0;
+    animation:show 2s forwards, float 5s infinite ease-in-out 2s;
+}
+
+@keyframes show{
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+/* SAP DÜZELTİLDİ */
+.stem{
+    position:absolute;
+    width:6px;
+    height:260px;
+    background:linear-gradient(to bottom,#62ff8c,#11652b);
+    border-radius:20px;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* GÜL */
+.rose{
+    position:absolute;
+    width:100px;
+    height:100px;
+    transform:scale(0);
+    animation:bloom 1.8s forwards;
+}
+
+@keyframes bloom{
+    to{transform:scale(1);}
+}
+
+/* PETAL */
+.petal{
+    position:absolute;
+    width:55px;
+    height:55px;
+    background:linear-gradient(145deg,#ff1f5a,#ff80aa);
+    border-radius:70% 0 70% 70%;
+}
+
+/* GÜL FORMU */
+.p1{top:0;left:22px;}
+.p2{top:18px;left:0;transform:rotate(-60deg);}
+.p3{top:18px;right:0;transform:rotate(60deg);}
+.p4{bottom:0;left:22px;transform:rotate(180deg);}
+.p5{top:22px;left:22px;}
+
+.core{
+    position:absolute;
+    width:28px;
+    height:28px;
+    background:#ffd4df;
+    border-radius:50%;
+    top:36px;
+    left:36px;
+    box-shadow:0 0 15px #ff9dbd;
+}
+
+/* GÜL POZİSYON */
+.r1{left:160px;top:20px;}
+.r2{left:90px;top:110px;}
+.r3{left:230px;top:110px;}
+.r4{left:130px;top:200px;}
+.r5{left:210px;top:210px;}
+
+/* KAĞIT */
+.paper{
+    position:absolute;
+    width:270px;
+    height:240px;
+    background:linear-gradient(#2a2a2a,#101010);
+    clip-path:polygon(50% 100%,0 0,100% 0);
+    left:70px;
+    bottom:0;
+}
+
+/* KURDELE */
+.ribbon{
+    position:absolute;
+    width:70px;
+    height:70px;
+    background:#ff2f6f;
+    left:170px;
+    bottom:80px;
+    transform:rotate(45deg);
+}
+
+/* YAZI */
+.text{
+    width:520px;
+    min-height:420px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(10px);
+    color:white;
+}
+
+.title{
+    font-size:48px;
+    margin-bottom:20px;
+    opacity:0;
+    animation:fadeIn 2s forwards;
+    animation-delay:2s;
+    text-shadow:0 0 20px #ff4f8c;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+.typing{
+    font-size:18px;
+    line-height:2;
+    color:#ffd6e6;
+    white-space:pre-line;
+}
+
+/* EFFECTS */
+.petalFall{
+    position:absolute;
+    width:14px;
+    height:14px;
+    background:linear-gradient(#ff3f7f,#ff9cc3);
+    border-radius:70% 0 70% 0;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+.trail{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 15px #ff6aa2;
+    animation:fade .8s forwards;
+}
+
+@keyframes fade{
+    to{opacity:0; transform:scale(0);}
+}
+
+.smoke{
+    position:absolute;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,192,203,.1),transparent);
+    filter:blur(25px);
+    animation:smoke 5s forwards;
+}
+
+@keyframes smoke{
+    0%{opacity:0;transform:scale(.4);}
+    20%{opacity:.7;}
+    100%{opacity:0;transform:scale(2.5) translateY(-250px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">💖 Ekrana Dokun</div>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="scene">
+
+    <div class="bouquet">
+
+        <div class="stem"></div>
+
+        <div class="rose r1"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div><div class="core"></div></div>
+        <div class="rose r2"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div><div class="core"></div></div>
+        <div class="rose r3"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div><div class="core"></div></div>
+        <div class="rose r4"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div><div class="core"></div></div>
+        <div class="rose r5"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div><div class="core"></div></div>
+
+        <div class="paper"></div>
+        <div class="ribbon"></div>
+
+    </div>
+
+    <div class="text">
+
+        <div class="title">Senin İçin 🌹</div>
+        <div class="typing" id="typing"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* MUSIC (0:34 START) */
+document.getElementById("startScreen").addEventListener("click", () => {
+
+    const audio = document.getElementById("bgMusic");
+    audio.currentTime = 34;
+    audio.volume = 0.8;
+    audio.play();
+
+    document.getElementById("startScreen").style.display = "none";
+
+});
+
+/* UZUN YAZI */
+const text = `
+Yanında olup bunları gerçekten eline verememek koyuyor biraz...
+ama bil ki bu çiçeklerin hepsi sana ❤️
+
+Belki şu an sadece bir ekranın arkasındayım,
+belki sana dokunamıyorum,
+saçını düzeltemiyorum,
+gözlerinin içine bakamıyorum...
+
+ama içimden gelen sevgiyi yine de sana ulaştırmak istedim 🌹
+
+Bir gün,
+seni gerçekten karşımda gördüğümde,
+bu çiçeklerin gerçeğini de ellerinle tutturacağım.
+
+Ve o gün geldiğinde...
+sana sadece çiçek değil,
+kalbimi de vereceğim.
+
+Hepsi sana...
+ve elbet bir gün gerçeğini de vereceğim.
+
+Seni Çok Seviyorum ❤️
+`;
+
+let i = 0;
+function type(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text[i++];
+        setTimeout(type,40);
+    }
+}
+setTimeout(type,2500);
+
+/* EFFECTS */
+document.addEventListener("mousemove",(e)=>{
+    const t=document.createElement("div");
+    t.className="trail";
+    t.style.left=e.clientX+"px";
+    t.style.top=e.clientY+"px";
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),800);
+});
+
+document.addEventListener("click",(e)=>{
+    for(let i=0;i<15;i++){
+        const p=document.createElement("div");
+        p.className="petalFall";
+        p.style.left=e.clientX+"px";
+        p.style.top=e.clientY+"px";
+        p.style.animationDuration=(Math.random()*3+3)+"s";
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),6000);
+    }
+
+    const smoke=document.createElement("div");
+    smoke.className="smoke";
+    smoke.style.left=e.clientX+"px";
+    smoke.style.top=e.clientY+"px";
+    document.body.appendChild(smoke);
+    setTimeout(()=>smoke.remove(),5000);
+});
+
+</script>
+
+</body>
+</html>
